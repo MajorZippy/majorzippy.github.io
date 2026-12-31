@@ -5,11 +5,11 @@
 
 // SHORT FORM carousel, left to right
 const SHORTS = [
-  { title: 'Video edit 1', views: '[views]', file: '', poster: '' },  // short card 1
-  { title: 'Video edit 2', views: '[views]', file: '', poster: '' },  // short card 2
-  { title: 'Video edit 3', views: '[views]', file: '', poster: '' },  // short card 3
-  { title: 'Video edit 4', views: '[views]', file: '', poster: '' },  // short card 4
-  { title: 'Video edit 5', views: '[views]', file: '', poster: '' },  // short card 5
+  { title: 'Video edit 1', views: '[views]', file: 'videos/short/Short1.mp4', poster: '' },  // short card 1
+  { title: 'Video edit 2', views: '[views]', file: 'videos/short/Short2.mp4', poster: '' },  // short card 2
+  { title: 'Video edit 3', views: '[views]', file: 'videos/short/Short3.mp4', poster: '' },  // short card 3
+  { title: 'Video edit 4', views: '[views]', file: 'videos/short/Short4.mp4', poster: '' },  // short card 4
+  { title: 'Video edit 5', views: '[views]', file: 'videos/short/Short5.mp4', poster: '' },  // short card 5
 ];
 
 // LONG FORM section
