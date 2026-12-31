@@ -1,10 +1,34 @@
-// ADD YOUR VIDEOS HERE. Put the files in the "videos" folder, then write the path,
-// for example file: 'videos/edit1.mp4'. poster is an optional thumbnail image.
-const SHORTS = [1,2,3,4,5].map(n => ({ title: 'Video edit ' + n, views: '[views]', file: '', poster: '' }));
+// ADD YOUR VIDEOS HERE. The order in each list is the order on the website.
+// Short example:  file: 'videos/short/edit1.mp4'
+// Long example:   file: 'https://youtu.be/YOUR_VIDEO_ID'
+// Names are case-sensitive; avoid spaces.
+
+// SHORT FORM carousel, left to right
+const SHORTS = [
+  { title: 'Video edit 1', views: '[views]', file: '', poster: '' },  // short card 1
+  { title: 'Video edit 2', views: '[views]', file: '', poster: '' },  // short card 2
+  { title: 'Video edit 3', views: '[views]', file: '', poster: '' },  // short card 3
+  { title: 'Video edit 4', views: '[views]', file: '', poster: '' },  // short card 4
+  { title: 'Video edit 5', views: '[views]', file: '', poster: '' },  // short card 5
+];
+
+// LONG FORM section
 const FILMS = [
-  { title: 'Brand film title', info: '[Client], [length]', file: '', poster: '' },
-  { title: 'Event film title', info: '[Client], [length]', file: '', poster: '' },
-  { title: 'Documentary title', info: '[Client], [length]', file: '', poster: '' }
+  // LONG 1: the big video on top
+  { title: 'Brand film title',            // video title
+    info: '[Client], [length]',   // description under the title
+    file: '',                     // YouTube link, or videos/long/name.mp4
+    poster: '' },
+  // LONG 2: bottom left
+  { title: 'Event film title',            // video title
+    info: '[Client], [length]',   // description under the title
+    file: '',                     // YouTube link, or videos/long/name.mp4
+    poster: '' },
+  // LONG 3: bottom right
+  { title: 'Documentary title',            // video title
+    info: '[Client], [length]',   // description under the title
+    file: '',                     // YouTube link, or videos/long/name.mp4
+    poster: '' },
 ];
 const SPEED = 0.6; // carousel speed
 
@@ -15,11 +39,16 @@ const bgs = [
 'linear-gradient(135deg,#2D4C63,#A7BAC4 55%,#35424B)',
 'radial-gradient(circle at 70% 25%,#F4F1E8 0 9%,transparent 10%),linear-gradient(#2E7F92,#63C0B8 60%,#D9B98C)'];
 const PLAY = '<span class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg></span>';
-const art = (v, i) => v.poster ? `url('${v.poster}') center/cover` : bgs[i];
-const media = v => v.file
-  ? `<video class="full" src="${v.file}" controls autoplay playsinline></video>`
-  : `<div style="position:absolute;inset:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px">Video coming soon</div>`;
-
+const art = (v, i) => thumb(v) ? `url('${thumb(v)}') center/cover` : bgs[i];
+const youtubeId = url => (url.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
+const media = v => {
+  const id = youtubeId(v.file);
+  if (id) return `<iframe class="full" style="border:0" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  if (v.file) return `<video class="full" src="${v.file}" controls autoplay playsinline></video>`;
+  return `<div style="position:absolute;inset:0;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px">Video coming soon</div>`;
+};
+// a YouTube video without a poster uses its YouTube thumbnail
+const thumb = v => v.poster || (youtubeId(v.file) ? `https://i.ytimg.com/vi/${youtubeId(v.file)}/hqdefault.jpg` : '');
 let close = null; // closes the video that is open
 function open(box, v, isShort) {
   if (close) close();

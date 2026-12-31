@@ -25,5 +25,5 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;paddin
 .wa:hover{color:#0B2E17;background:#1EAE54;transform:scale(1.12) rotate(-8deg)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html{scroll-behavior:smooth}[hidden]{display:none!important}
-video.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+video.full,iframe.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
 .close{position:absolute;top:14px;right:14px;z-index:2;min-height:44px;padding:0 20px}

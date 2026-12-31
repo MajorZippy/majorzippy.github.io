@@ -6,6 +6,8 @@
 3. Open Settings > Pages, choose "Deploy from a branch", then `main` and `/ (root)`.
 
 ## Changes
-- Videos, titles and view counts: top of `script.js`. Use .mp4 (H.264). GitHub rejects files over 100 MB, so host long films elsewhere if needed.
+- Videos, titles, descriptions and view counts: top of `script.js`.
+- Short videos go in `videos/short/`. For long videos, paste a YouTube link.
+- Section headings and contact details: `index.html`.
 - Text and contact details: `index.html`.
 - Reviews: remove `hidden` from the reviews section in `index.html`.
